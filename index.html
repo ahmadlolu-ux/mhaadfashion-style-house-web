@@ -1,29 +1,18 @@
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mhaadfashion Style House</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mhaadfashion Style House</title><link rel="stylesheet" href="/style.css"></head>
 <body>
 <header class="header">
- <a class="brand" href="#" id="home"><span class="mark">M</span><span>Mhaadfashion <small>STYLE HOUSE</small></span></a>
- <form id="searchForm" role="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search men’s fashion, agbada, kaftan…" aria-label="Search online menswear pictures" required><button type="submit">Search</button></form>
- <button class="saved-button" id="saved"><span aria-hidden="true">♡</span> Saved <b id="count"></b></button>
+ <a class="brand" href="/" id="home"><span class="mark">M</span><span>Mhaadfashion <small>STYLE HOUSE</small></span></a>
+ <form id="searchForm" role="search"><input id="query" type="search" placeholder="Search outfits or colours" aria-label="Search outfits or colours"><button>Search</button></form>
+ <button id="saved" class="saved">♡ Saved <span id="count"></span></button>
 </header>
 <main>
- <nav class="source-nav" id="sourceNav" aria-label="Explore sources"></nav>
- <section class="filters" aria-label="Fashion filters">
-  <div id="styles" class="styles"></div><div id="colors" class="colors" hidden></div>
- </section>
- <section class="feed-head"><div><div class="eyebrow" id="eyebrow">LIVE MEN’S FASHION DISCOVERY</div><h1 id="title">Nigerian men’s fashion</h1></div><div class="status" id="status" role="status">Connecting to photo indexes…</div></section>
- <div class="sources" id="sources"><span>Explore more online</span><a id="google" target="_blank" rel="noopener noreferrer">Google Images ↗</a><a id="pinterest" target="_blank" rel="noopener noreferrer">Pinterest ↗</a></div>
- <section id="pinSection" class="pin-section" hidden>
-  <div class="pin-label">PINTEREST OUTFIT INSPIRATION</div>
-  <iframe id="pinFrame" title="Nigerian men’s outfit pictures from Pinterest" loading="eager"></iframe>
- </section>
- <section id="sourcePanel" class="source-panel" hidden></section>
- <div id="wall" class="wall" aria-label="Fashion pictures"></div>
- <div id="message" class="message" hidden></div>
- <div class="more-wrap"><div id="more" role="status" hidden>More pictures are loading as you scroll…</div><button id="retry" hidden>Retry online search</button></div>
+ <nav id="styles" aria-label="Outfit styles"></nav>
+ <div id="gallery" class="gallery" aria-label="Outfit pictures"></div>
+ <p id="empty" hidden>No matching pictures yet. Try another style or colour.</p>
 </main>
-<dialog id="detail"><button id="close" class="close" aria-label="Close">×</button><div id="detailBody"></div></dialog>
-<div id="toast" role="status" class="toast"></div>
-<script src="app.js"></script>
+<dialog id="detail"><div class="detail-head"><button id="back">← Back</button><button id="detailSave">♡ Save</button></div><div id="selected"></div><h2>Similar outfits</h2><div id="related" class="gallery"></div><button id="closeBottom">Close</button></dialog>
+<script src="/pins.js"></script><script src="/pictures.js"></script><script src="/app.js"></script>
+
 </body></html>
+

@@ -1,6 +1,5 @@
 "use strict";
-// Public Pinterest pins reviewed in the Nigerian menswear search.
-const pins=[
+window.STYLE_PINS=[
  ["4594164300345944192","White men’s Dashiki","dashiki white embroidered nigeria native"],
  ["989877193114208306","Adire Danshiki look","adire dashiki danshiki nigeria native"],
  ["837388124509990749","Ankara outfit","ankara nigeria native"],
@@ -24,23 +23,6 @@ const pins=[
  ["4597542033718636096","Nigerian embroidered Agbada","agbada kaftan embroidered wedding nigeria native"],
  ["4609786172703652416","White native Agbada","agbada kaftan white embroidered nigeria native"]
 ];
-const params=new URLSearchParams(location.search);
-const q=(params.get("q")||"").toLowerCase();
-const ids=(params.get("ids")||"").split(",").filter(Boolean);
-let saved=new Set((params.get("saved")||"").split(",").filter(Boolean));
-const aliases={nigerian:"nigeria",mens:"",men:"",male:"",menswear:"",outfit:"",outfits:"",wear:"",fashion:"",traditional:"",style:"",styles:"",design:"",designs:"",perfect:"",latest:"",s:""};
-const words=q.replace(/[^a-z0-9 ]/g," ").split(/\s+/).map(w=>Object.hasOwn(aliases,w)?aliases[w]:w).filter(Boolean);
-const matching=pins.filter(([id,title,tags])=>ids.length?ids.includes(id):words.every(w=>(tags+" "+title.toLowerCase()).includes(w)));
-if(ids.length)for(const id of ids){if(!matching.some(p=>p[0]===id)&&/^\d{10,25}$/.test(id))matching.push([id,"Men’s native outfit",""])}
-const root=document.getElementById("pins");
-matching.forEach(([id,title])=>{
- const cell=document.createElement("div");cell.className="pin";
- const a=document.createElement("a");a.href="https://www.pinterest.com/pin/"+id+"/";a.dataset.pinDo="embedPin";a.textContent=title+" · Pinterest";a.target="_blank";cell.append(a);
- const b=document.createElement("button");b.className="pin-save";b.dataset.id=id;
- function update(){b.textContent=saved.has(id)?"✓ Saved":"♡ Save to Style House";b.setAttribute("aria-pressed",String(saved.has(id)))}
- b.addEventListener("click",()=>parent.postMessage({type:"mhaad-pin-save",id,title},"*"));update();
- window.addEventListener("message",e=>{if(e.source===parent&&e.data?.type==="mhaad-pin-saved"){saved=new Set(e.data.ids||[]);update()}});
- cell.append(b);root.append(cell);
-});
-function report(){parent.postMessage({type:"mhaad-pin-height",height:Math.ceil(root.getBoundingClientRect().height)+4},"*")}
-new ResizeObserver(report).observe(root);window.addEventListener("load",report);report();
+
+
+
